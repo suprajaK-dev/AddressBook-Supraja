@@ -203,25 +203,86 @@ void searchContact(AddressBook *addressBook)
 void editContact(AddressBook *addressBook)
 {
 	/* Define the logic for Editcontact */
-    
+    searchContact(addressBook);
+    int choice=1;
+    if(arr_size>=1){
+        if(arr_size>1){
+            printf("Enter sl.no. you want to edit: ");
+            scanf("%d",&choice);
+            if(choice>arr_size){
+                printf("Invalid option\n");
+                return;
+            }
+        }
+        int option=0;
+        char y_or_n='y';
+        int i=arr[choice-1];
+        char temp[50];
+        printf("Do you want to edit: \n1. Name\n2.Phone Number\n3.Email ID\n");
+        while(y_or_n!='n'){
+            scanf("%d",&option);
+            switch(option){
+                case 1:
+                    printf("Enter new Name: ");
+                    scanf(" %[^\n]",temp);
+                    strcpy(addressBook->contacts[i].name,temp);
+                    break;
+                case 2:
+                    printf("Enter new Phone Number: ");
+                    scanf(" %s",temp);
+                    if(validate_PhoneNumber(addressBook,temp)==1){
+                        strcpy(addressBook->contacts[i].phone,temp);
+                    }
+                    else{
+                        printf("Invalid phone number! Try AGAIN...\n");
+                        return;
+                    }
+                    break;
+                case 3:
+                    printf("Enter new Email ID: ");
+                    scanf(" %s",temp);
+                    if(validate_EmailId(addressBook,temp)==1){
+                        strcpy(addressBook->contacts[i].email,temp);
+                    }
+                    else{
+                        printf("Invalid Email Id! Try AGAIN...\n");
+                        return;
+                    }
+                    break;
+                default:
+                    printf("Invalid option..\n");
+            }
+            printf("Do you want to edit again(y/n): ");
+            scanf(" %c",&y_or_n);
+            if(y_or_n=='y'){
+                printf("1. Name\n2.Phone Number\n3.Email ID\n");
+            }
+        }
+    }
 }
 
 void deleteContact(AddressBook *addressBook)
 {
 	/* Define the logic for deletecontact */
    searchContact(addressBook);
-   int choice;
-   if(arr_size>1){
-    printf("Enter sl.no. you want to delete");
-    scanf("%d",&choice);
-    if(choice>arr_size){
-        printf("Invalid option\n");
-    }
-    else{
-        for(int i=arr[choice];i<(addressBook->contactCount)-1;i++){
-            addressBook->contacts[i]=addressBook->contacts[i+1];
+   int choice=1;
+   if(arr_size>=1){
+        if(arr_size>1){
+            printf("Enter sl.no. you want to delete: ");
+            scanf("%d",&choice);
+            if(choice>arr_size){
+                printf("Invalid option\n");
+                return;
+            }
         }
-        (addressBook->contactCount)--;
-    }
+        char ch;
+        printf("Do yo want to delete?(y/n): ");
+        scanf(" %c",&ch);
+        if(ch=='y'){
+            for(int i=arr[choice-1];i<(addressBook->contactCount)-1;i++){
+                addressBook->contacts[i]=addressBook->contacts[i+1];
+            }
+            (addressBook->contactCount)--;
+        }
    }
 }
