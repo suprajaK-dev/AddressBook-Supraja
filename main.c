@@ -5,7 +5,7 @@ int main() {
     int choice;
     AddressBook addressBook;
     addressBook.contactCount = 0;
- //   initialize(&addressBook); Initialize the address book
+    initialize(&addressBook); //Initialize the address book
 
     do {
         printf("\nAddress Book Menu:\n");

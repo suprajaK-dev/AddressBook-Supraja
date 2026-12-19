@@ -78,7 +78,7 @@ void listContacts(AddressBook *addressBook)
 
 void initialize(AddressBook *addressBook) {  
     // Load contacts from file during initialization (After files)
-    //loadContactsFromFile(addressBook);
+    loadContactsFromFile(addressBook);
 }
 
 void saveAndExit(AddressBook *addressBook) {
@@ -132,11 +132,12 @@ void searchContact(AddressBook *addressBook)
     printf("What do you want to search?\n1. Name\n2. Phone Number\n3. Email ID\n");
     printf("Enter your choice: ");
     scanf("%d",&choice);
+    int count=0;
     switch(choice){
         case 1:
             printf("Enter name to search: ");
             scanf(" %[^\n]",temp);
-            int count=0;
+            count=0;
             for(int i=0;i<addressBook->contactCount;i++){
                 if((strcmp(temp,addressBook->contacts[i].name)==0)||strstr(addressBook->contacts[i].name,temp)){
                     if(count==0){
@@ -158,6 +159,7 @@ void searchContact(AddressBook *addressBook)
         case 2:
             printf("Enter number to search: ");
             scanf(" %s",temp);
+            count=0;
             if(validate_PhoneNumber(addressBook,temp)==2){
                 printf("%-10s %-12s %-20s\n","Name","Phone","Email");
                 for(int i=0;i<addressBook->contactCount;i++){
@@ -166,18 +168,20 @@ void searchContact(AddressBook *addressBook)
                         printf("%-12s ", addressBook->contacts[i].phone);
                         printf("%-20s\n", addressBook->contacts[i].email);
                         arr[0]=i;
+                        count++;
                         break;
                     }
                 }
-                arr_size=1;
             }
             else{
                 printf("No matches FOUND!!!");
             }
+             arr_size=count;
             break;
         case 3:
             printf("Enter email to search: ");
             scanf(" %s",temp);
+            count=0;
             if(validate_EmailId(addressBook,temp)==2){
                 printf("%-10s %-12s %-20s\n","Name","Phone","Email");
                 for(int i=0;i<addressBook->contactCount;i++){
@@ -186,17 +190,19 @@ void searchContact(AddressBook *addressBook)
                         printf("%-12s ", addressBook->contacts[i].phone);
                         printf("%-20s\n", addressBook->contacts[i].email);
                         arr[0]=i;
+                        count++;
                         break;
                     }
                 }
-                arr_size=1;
             }
             else{
                 printf("No matches FOUND!!!");
             }
+             arr_size=count;
             break;
         default:
             printf("Enter valid choice!....\n");
+            arr_size=0;
     }
 }
 
@@ -251,6 +257,7 @@ void editContact(AddressBook *addressBook)
                     break;
                 default:
                     printf("Invalid option..\n");
+                    return;
             }
             printf("Do you want to edit again(y/n): ");
             scanf(" %c",&y_or_n);
